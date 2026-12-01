@@ -2,7 +2,7 @@
   "name": "estoque-de-materiais",
   "private": true,
   "scripts": {
-    "install:all": "cd server && bun install && cd ../web && bun install",
+    "setup": "bun install",
     "dev": "bun run --filter '*' dev",
     "test": "cd server && bun test",
     "build": "cd web && bun run build"

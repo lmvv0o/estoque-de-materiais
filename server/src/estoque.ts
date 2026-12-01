@@ -129,7 +129,7 @@ export function registrarMovimentacao(db: Database, input: NovaMovimentacao): Mo
       const saldo = calcularSaldo(db, materialId);
       if (quantidade > saldo) {
         throw new ErroEstoque(
-          `Saldo insuficiente: há ${saldo} ${material.unidade} de "${material.nome}"`,
+          `Saldo insuficiente: o estoque de ${material.nome} é ${saldo} e a saída pedida é ${quantidade}`,
           409,
         );
       }

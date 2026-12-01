@@ -19,7 +19,7 @@ export function SaldoPrateleira({ materiais, selecionadoId, onSelecionar }: Prop
   }
 
   return (
-    <ul className="grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-3">
+    <ul className="grid grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-3">
       {materiais.map((m) => {
         const selecionado = m.id === selecionadoId
         const vazio = m.saldo === 0
