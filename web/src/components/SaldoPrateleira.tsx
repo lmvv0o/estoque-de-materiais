@@ -1,3 +1,8 @@
+// =============================================================================
+// SaldoPrateleira.tsx: "SALDO ATUAL" (as etiquetas com o número grande)
+// Mostra uma etiqueta por material. O saldo já vem calculado do servidor.
+// Clicar numa etiqueta escolhe o material no formulário e filtra o histórico.
+// =============================================================================
 import type { Material } from "@/api"
 import { plural } from "@/lib/formato"
 import { cn } from "@/lib/utils"
@@ -19,9 +24,13 @@ export function SaldoPrateleira({ materiais, selecionadoId, onSelecionar }: Prop
   }
 
   return (
+    // [ESTILO] Grade de etiquetas: cada uma tem no mínimo 9.5rem de largura.
+    // Aumente o número para etiquetas maiores (e menos por linha).
     <ul className="grid grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-3">
       {materiais.map((m) => {
         const selecionado = m.id === selecionadoId
+        // [REGRA] (lado da tela) quando a etiqueta fica "Sem estoque" (faixa vermelha).
+        //   Para avisar estoque baixo, troque por algo como: m.saldo <= 2
         const vazio = m.saldo === 0
         return (
           <li key={m.id}>
@@ -47,6 +56,7 @@ export function SaldoPrateleira({ materiais, selecionadoId, onSelecionar }: Prop
               />
               <span className="line-clamp-2 font-medium leading-snug">{m.nome}</span>
               <span className="mt-auto flex items-baseline gap-1.5">
+                {/* [TELA] O NÚMERO DO SALDO (text-5xl = tamanho da fonte) */}
                 <span
                   className={cn(
                     "text-5xl leading-none font-bold tracking-tight font-stretch-condensed",

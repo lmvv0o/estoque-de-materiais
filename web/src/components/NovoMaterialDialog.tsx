@@ -1,3 +1,7 @@
+// =============================================================================
+// NovoMaterialDialog.tsx: JANELINHA "Novo material" (botão no cabeçalho)
+// Cadastra um material com nome e unidade. Ele nasce com saldo 0.
+// =============================================================================
 import { useState, type FormEvent } from "react"
 import { toast } from "sonner"
 import { Plus } from "lucide-react"
@@ -15,6 +19,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 
+// [TELA] Sugestões que aparecem no campo "Unidade de medida" (o usuário pode digitar outra).
 const UNIDADES_COMUNS = ["unidade", "caixa", "pacote", "rolo", "metro", "par"]
 
 export function NovoMaterialDialog({ onCriado }: { onCriado: (m: Material) => void }) {
@@ -33,6 +38,8 @@ export function NovoMaterialDialog({ onCriado }: { onCriado: (m: Material) => vo
     }
   }
 
+  // [TELA] Ao clicar em "Cadastrar material": envia para POST /api/materiais.
+  // Erro (ex.: nome repetido) aparece em vermelho dentro da própria janelinha.
   async function enviar(e: FormEvent) {
     e.preventDefault()
     setEnviando(true)

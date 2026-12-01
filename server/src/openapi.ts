@@ -1,3 +1,8 @@
+// =============================================================================
+// openapi.ts: DESCRIÇÃO DA API para a documentação (Scalar, em /docs)
+// Só documenta: mudar algo aqui NÃO muda o comportamento da API.
+// Criou rota ou campo novo? Descreva aqui para aparecer no /docs.
+// =============================================================================
 const erro = {
   description: "Erro",
   content: {

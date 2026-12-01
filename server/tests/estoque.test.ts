@@ -1,3 +1,8 @@
+// =============================================================================
+// TESTES DAS REGRAS (rode com: bun run test)
+// Cada teste usa um banco novo em memória, então um não interfere no outro.
+// Mudou uma regra em estoque.ts? Rode os testes: o que quebrar mostra o impacto.
+// =============================================================================
 import { beforeEach, describe, expect, test } from "bun:test";
 import type { Database } from "bun:sqlite";
 import { abrirBanco } from "../src/db";
@@ -28,6 +33,7 @@ function statusDoErro(fn: () => unknown): number | undefined {
   return undefined;
 }
 
+// [TESTE] O teste pedido no enunciado: entrada 10, saída 3, saldo 7, saída de 8 recusada.
 describe("cenário do enunciado", () => {
   test("entrada 10, saída 3 → saldo 7; saída 8 é recusada e saldo continua 7", () => {
     registrarMovimentacao(db, { materialId: pilhaId, tipo: "entrada", quantidade: 10 });

@@ -1,3 +1,9 @@
+// =============================================================================
+// api.ts: PONTE ENTRE A TELA E O SERVIDOR
+// Toda chamada da tela para a API passa por aqui. Os tipos abaixo precisam
+// ter os mesmos campos que o servidor devolve (server/src/estoque.ts).
+// Campo novo no banco? Adicione também na interface correspondente aqui.
+// =============================================================================
 export type TipoMovimentacao = "entrada" | "saida"
 
 export interface Material {
@@ -17,6 +23,8 @@ export interface Movimentacao {
   data: string // AAAA-MM-DD
 }
 
+// Faz o fetch e, se a API responder erro, lança a mensagem { erro } dela.
+// É essa mensagem que aparece no aviso vermelho (toast) da tela.
 async function chamar<T>(rota: string, init?: RequestInit): Promise<T> {
   const resposta = await fetch(rota, {
     ...init,
@@ -29,6 +37,7 @@ async function chamar<T>(rota: string, init?: RequestInit): Promise<T> {
   return corpo as T
 }
 
+// [API] Uma função para cada rota do servidor (ver server/src/routes.ts).
 export const api = {
   listarMateriais: () => chamar<Material[]>("/api/materiais"),
 

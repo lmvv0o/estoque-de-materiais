@@ -1,9 +1,14 @@
+/* =============================================================================
+   index.css: CORES E FONTE DO SITE INTEIRO
+   Para mudar uma cor, troque o código hex (ex.: #2448a8) no bloco :root abaixo.
+   ============================================================================= */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/archivo/wdth.css";
 
 @theme inline {
+  /* [ESTILO] FONTE do site (Archivo). */
   --font-sans: "Archivo Variable", system-ui, sans-serif;
   --font-heading: var(--font-sans);
 
@@ -35,15 +40,15 @@
   --radius-2xl: calc(var(--radius) * 1.8);
 }
 
-/* Almoxarifado: cinza frio de bancada, tinta ardósia, cobalto de vidraria. */
+/* [ESTILO] PALETA DE CORES. Almoxarifado: cinza frio de bancada, tinta ardósia, cobalto de vidraria. */
 :root {
-  --background: #eef2ef;
-  --foreground: #1b2a2f;
+  --background: #eef2ef; /* [ESTILO] fundo da página */
+  --foreground: #1b2a2f; /* [ESTILO] cor do texto */
   --card: #fbfcfb;
   --card-foreground: #1b2a2f;
   --popover: #fbfcfb;
   --popover-foreground: #1b2a2f;
-  --primary: #2448a8;
+  --primary: #2448a8; /* [ESTILO] azul de destaque (etiqueta selecionada, foco) */
   --primary-foreground: #ffffff;
   --secondary: #e2e8e4;
   --secondary-foreground: #1b2a2f;
@@ -55,10 +60,10 @@
   --border: #c9d3cd;
   --input: #b9c5be;
   --ring: #2448a8;
-  --radius: 0.375rem;
+  --radius: 0.375rem; /* [ESTILO] arredondamento dos cantos */
 
-  --entrada: #2f7d5b;
-  --saida: #b4432e;
+  --entrada: #2f7d5b; /* [ESTILO] verde de ENTRADA (botão, +10 no histórico) */
+  --saida: #b4432e; /* [ESTILO] vermelho de SAÍDA e de "Sem estoque" */
 }
 
 @layer base {

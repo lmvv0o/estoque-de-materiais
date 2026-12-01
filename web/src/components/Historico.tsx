@@ -1,3 +1,8 @@
+// =============================================================================
+// Historico.tsx: TABELA "HISTÓRICO" + FILTRO POR MATERIAL
+// A lista já vem filtrada e ordenada do servidor (listarMovimentacoes em estoque.ts).
+// Esta tela só desenha a tabela e avisa quando o filtro muda.
+// =============================================================================
 import type { Material, Movimentacao } from "@/api"
 import { dataBR, plural } from "@/lib/formato"
 import { cn } from "@/lib/utils"
@@ -35,6 +40,8 @@ export function Historico({ materiais, movimentacoes, filtroId, onFiltrar }: Pro
         <h2 id="historico-titulo" className="text-2xl font-bold font-stretch-condensed">
           Histórico
         </h2>
+        {/* [TELA] FILTRO POR MATERIAL: "todos" = sem filtro; senão, o id do material.
+            Ao mudar, App.tsx busca de novo na API com ?materialId=... */}
         <Select
           value={filtroId === null ? TODOS : String(filtroId)}
           onValueChange={(v) => onFiltrar(v === TODOS ? null : Number(v))}
@@ -62,6 +69,8 @@ export function Historico({ materiais, movimentacoes, filtroId, onFiltrar }: Pro
       ) : (
         <div className="overflow-hidden rounded-md border bg-card">
           <Table>
+            {/* [TELA] COLUNAS DA TABELA. Coluna nova = um <TableHead> aqui
+                + um <TableCell> na mesma posição dentro do map logo abaixo. */}
             <TableHeader>
               <TableRow>
                 <TableHead className="w-28 pl-4">Data</TableHead>
@@ -70,6 +79,7 @@ export function Historico({ materiais, movimentacoes, filtroId, onFiltrar }: Pro
               </TableRow>
             </TableHeader>
             <TableBody>
+              {/* [TELA] UMA LINHA POR MOVIMENTAÇÃO: entrada aparece "+10" verde, saída "−3" vermelho */}
               {movimentacoes.map((mv) => {
                 const entrada = mv.tipo === "entrada"
                 return (

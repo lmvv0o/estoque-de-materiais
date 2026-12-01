@@ -1,3 +1,9 @@
+// =============================================================================
+// routes.ts: ROTAS DA API (os "endereços" que a tela chama)
+// Cada rota só lê o pedido HTTP, chama a função de estoque.ts e devolve JSON.
+// As regras NÃO ficam aqui: ficam em estoque.ts.
+// Mexa aqui para: criar uma rota nova (ex.: DELETE), mudar um endereço.
+// =============================================================================
 import type { Database } from "bun:sqlite";
 import {
   ErroEstoque,
@@ -38,7 +44,10 @@ async function lerJson(req: Request): Promise<Record<string, unknown>> {
   throw new ErroEstoque("Corpo da requisição deve ser um objeto JSON", 400);
 }
 
-/** Envolve um handler convertendo ErroEstoque em resposta JSON com o status certo. */
+/**
+ * Envolve um handler convertendo ErroEstoque em resposta JSON com o status certo.
+ * É por isso que um "throw new ErroEstoque(...)" em estoque.ts vira { erro: "..." } aqui.
+ */
 function tratar(handler: (req: Request) => Response | Promise<Response>) {
   return async (req: Request): Promise<Response> => {
     try {
@@ -51,10 +60,14 @@ function tratar(handler: (req: Request) => Response | Promise<Response>) {
   };
 }
 
+// [API] Tabela de rotas: "endereço": { MÉTODO: função }.
+// Rota nova = nova chave aqui + função em estoque.ts + (opcional) descrição em openapi.ts.
 export function criarRotas(db: Database) {
   return {
     "/api/materiais": {
+      // [API] GET /api/materiais → lista materiais com saldo
       GET: tratar(() => Response.json(listarMateriais(db))),
+      // [API] POST /api/materiais → cadastra material { nome, unidade }
       POST: tratar(async (req) => {
         const corpo = await lerJson(req);
         const material = criarMaterial(db, { nome: corpo.nome, unidade: corpo.unidade });
@@ -63,6 +76,7 @@ export function criarRotas(db: Database) {
     },
 
     "/api/movimentacoes": {
+      // [API] GET /api/movimentacoes?materialId=1 → histórico (materialId é opcional)
       GET: tratar((req) => {
         const param = new URL(req.url).searchParams.get("materialId");
         if (param === null || param === "") return Response.json(listarMovimentacoes(db));
@@ -70,6 +84,7 @@ export function criarRotas(db: Database) {
         if (!Number.isInteger(materialId)) throw new ErroEstoque("materialId inválido", 400);
         return Response.json(listarMovimentacoes(db, materialId));
       }),
+      // [API] POST /api/movimentacoes → registra { materialId, tipo, quantidade, data? }
       POST: tratar(async (req) => {
         const corpo = await lerJson(req);
         const movimentacao = registrarMovimentacao(db, corpo as unknown as NovaMovimentacao);
@@ -77,6 +92,7 @@ export function criarRotas(db: Database) {
       }),
     },
 
+    // [API] Documentação: /docs abre o Scalar, que lê a descrição em /openapi.json.
     "/openapi.json": { GET: () => Response.json(openapi) },
     "/docs": {
       GET: () => new Response(SCALAR_HTML, { headers: { "Content-Type": "text/html; charset=utf-8" } }),

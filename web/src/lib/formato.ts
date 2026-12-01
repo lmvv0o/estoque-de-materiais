@@ -1,3 +1,7 @@
+// =============================================================================
+// formato.ts: FUNÇÕES DE FORMATAÇÃO de texto usadas na tela
+// =============================================================================
+
 /** "7 caixas", "1 unidade", "3 pares". */
 export function comUnidade(n: number, unidade: string): string {
   return `${n} ${plural(n, unidade)}`
@@ -12,7 +16,7 @@ export function plural(n: number, unidade: string): string {
   return unidade
 }
 
-/** "2026-12-01" → "01/12/2026" */
+/** [TELA] Formato da data no histórico: "2026-12-01" → "01/12/2026" */
 export function dataBR(iso: string): string {
   const [a, m, d] = iso.split("-")
   return `${d}/${m}/${a}`
