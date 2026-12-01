@@ -21,7 +21,7 @@ A documentação interativa da API fica em <http://localhost:3000/docs>.
 - A quantidade é um número inteiro maior que zero.
 - Uma saída só é aceita se houver saldo suficiente (HTTP 409 caso contrário). A checagem e a gravação acontecem na mesma transação.
 
-## Mapa do código (para alterar no quadro)
+## Mapa do código
 
 Os pontos importantes têm comentários com etiquetas. No VS Code, aperte
 **Ctrl+Shift+F** e busque a etiqueta para achar todos os pontos daquele tipo:
