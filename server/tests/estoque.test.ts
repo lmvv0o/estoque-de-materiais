@@ -10,6 +10,7 @@ import {
   ErroEstoque,
   calcularSaldo,
   criarMaterial,
+  excluirMaterial,
   listarMateriais,
   listarMovimentacoes,
   registrarMovimentacao,
@@ -140,6 +141,39 @@ describe("validações", () => {
   test("material sem nome ou unidade retorna 400", () => {
     expect(statusDoErro(() => criarMaterial(db, { nome: "  ", unidade: "caixa" }))).toBe(400);
     expect(statusDoErro(() => criarMaterial(db, { nome: "Fita", unidade: "" }))).toBe(400);
+  });
+});
+
+describe("excluir material", () => {
+  test("material sem movimentações some da lista", () => {
+    const fitaId = criarMaterial(db, { nome: "Fita", unidade: "rolo" }).id;
+    expect(excluirMaterial(db, fitaId)).toEqual({ id: fitaId, movimentacoesApagadas: 0 });
+    expect(listarMateriais(db).map((m) => m.nome)).toEqual(["Pilha AA"]);
+  });
+
+  test("apaga junto as movimentações do material, sem mexer nas dos outros", () => {
+    const caboId = criarMaterial(db, { nome: "Cabo HDMI", unidade: "unidade" }).id;
+    registrarMovimentacao(db, { materialId: pilhaId, tipo: "entrada", quantidade: 10 });
+    registrarMovimentacao(db, { materialId: pilhaId, tipo: "saida", quantidade: 3 });
+    registrarMovimentacao(db, { materialId: caboId, tipo: "entrada", quantidade: 2 });
+
+    expect(excluirMaterial(db, pilhaId).movimentacoesApagadas).toBe(2);
+    expect(listarMovimentacoes(db).map((m) => m.materialNome)).toEqual(["Cabo HDMI"]);
+    expect(calcularSaldo(db, caboId)).toBe(2);
+  });
+
+  test("listarMateriais informa quantas movimentações cada material tem", () => {
+    registrarMovimentacao(db, { materialId: pilhaId, tipo: "entrada", quantidade: 1 });
+    expect(listarMateriais(db)[0]?.movimentacoes).toBe(1);
+  });
+
+  test("material inexistente retorna 404", () => {
+    expect(statusDoErro(() => excluirMaterial(db, 999))).toBe(404);
+  });
+
+  test("depois de apagar, o nome pode ser cadastrado de novo", () => {
+    excluirMaterial(db, pilhaId);
+    expect(criarMaterial(db, { nome: "Pilha AA", unidade: "caixa" }).nome).toBe("Pilha AA");
   });
 });
 

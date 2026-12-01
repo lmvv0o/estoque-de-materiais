@@ -3,6 +3,7 @@
 // Mostra uma etiqueta por material. O saldo já vem calculado do servidor.
 // Clicar numa etiqueta escolhe o material no formulário e filtra o histórico.
 // =============================================================================
+import { Trash2 } from "lucide-react"
 import type { Material } from "@/api"
 import { plural } from "@/lib/formato"
 import { cn } from "@/lib/utils"
@@ -11,10 +12,11 @@ interface Props {
   materiais: Material[]
   selecionadoId: number | null
   onSelecionar: (id: number) => void
+  onExcluir: (material: Material) => void // abre a confirmação de apagar
 }
 
 /** Saldo atual de cada material, como etiquetas de prateleira. */
-export function SaldoPrateleira({ materiais, selecionadoId, onSelecionar }: Props) {
+export function SaldoPrateleira({ materiais, selecionadoId, onSelecionar, onExcluir }: Props) {
   if (materiais.length === 0) {
     return (
       <p className="rounded-md border border-dashed p-6 text-muted-foreground">
@@ -33,7 +35,7 @@ export function SaldoPrateleira({ materiais, selecionadoId, onSelecionar }: Prop
         //   Para avisar estoque baixo, troque por algo como: m.saldo <= 2
         const vazio = m.saldo === 0
         return (
-          <li key={m.id}>
+          <li key={m.id} className="relative">
             <button
               type="button"
               onClick={() => onSelecionar(m.id)}
@@ -54,12 +56,12 @@ export function SaldoPrateleira({ materiais, selecionadoId, onSelecionar }: Prop
                   selecionado && "bg-primary",
                 )}
               />
-              <span className="line-clamp-2 font-medium leading-snug">{m.nome}</span>
+              <span className="line-clamp-2 pr-6 font-medium leading-snug">{m.nome}</span>
               <span className="mt-auto flex items-baseline gap-1.5">
                 {/* [TELA] O NÚMERO DO SALDO (text-5xl = tamanho da fonte) */}
                 <span
                   className={cn(
-                    "text-5xl leading-none font-bold tracking-tight font-stretch-condensed",
+                    "text-5xl leading-none font-bold tracking-tight font-heading",
                     vazio ? "text-muted-foreground" : "text-foreground",
                   )}
                 >
@@ -68,6 +70,17 @@ export function SaldoPrateleira({ materiais, selecionadoId, onSelecionar }: Prop
                 <span className="text-sm text-muted-foreground">{plural(m.saldo, m.unidade)}</span>
               </span>
               {vazio && <span className="text-xs font-medium text-saida">Sem estoque</span>}
+            </button>
+            {/* [TELA] LIXEIRA: abre a confirmação de apagar (ExcluirMaterialDialog.tsx).
+                Fica fora do botão da etiqueta porque HTML não aceita botão dentro de botão. */}
+            <button
+              type="button"
+              onClick={() => onExcluir(m)}
+              aria-label={`Apagar ${m.nome}`}
+              title="Apagar material"
+              className="absolute top-2 right-2 grid size-7 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-saida/10 hover:text-saida focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <Trash2 className="size-4" />
             </button>
           </li>
         )

@@ -66,6 +66,33 @@ export const openapi = {
         },
       },
     },
+    "/api/materiais/{id}": {
+      delete: {
+        tags: ["Materiais"],
+        summary: "Apaga um material",
+        description: "Apaga também todas as movimentações do material. Não pode ser desfeito.",
+        parameters: [{ name: "id", in: "path", required: true, schema: { type: "integer" } }],
+        responses: {
+          "200": {
+            description: "Material apagado",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["id", "movimentacoesApagadas"],
+                  properties: {
+                    id: { type: "integer", example: 5 },
+                    movimentacoesApagadas: { type: "integer", example: 2 },
+                  },
+                },
+              },
+            },
+          },
+          "400": { ...erro, description: "id inválido" },
+          "404": { ...erro, description: "Material não encontrado" },
+        },
+      },
+    },
     "/api/movimentacoes": {
       get: {
         tags: ["Movimentações"],
@@ -138,12 +165,13 @@ export const openapi = {
       },
       MaterialComSaldo: {
         type: "object",
-        required: ["id", "nome", "unidade", "saldo"],
+        required: ["id", "nome", "unidade", "saldo", "movimentacoes"],
         properties: {
           id: { type: "integer", example: 1 },
           nome: { type: "string", example: "Pilha AA" },
           unidade: { type: "string", example: "caixa" },
           saldo: { type: "integer", example: 7 },
+          movimentacoes: { type: "integer", example: 2, description: "Quantas movimentações o material tem" },
         },
       },
       NovaMovimentacao: {

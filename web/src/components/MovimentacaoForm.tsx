@@ -69,7 +69,10 @@ export function MovimentacaoForm({ materiais, materialId, onMaterialChange, onRe
   }
 
   return (
-    <form onSubmit={enviar} className="flex flex-col gap-5">
+    // [ESTILO] "flex-1 justify-between": o formulário ocupa a caixa inteira (que pode ser mais
+    // alta que o conteúdo) e distribui os campos, com o botão no fundo, sem vazio branco.
+    // "gap-5" é o espaço mínimo entre os campos.
+    <form onSubmit={enviar} className="flex flex-1 flex-col justify-between gap-5">
       {/* [TELA] CAMPO MATERIAL (lista de seleção) */}
       <div className="grid gap-2">
         <Label htmlFor="material">Material</Label>

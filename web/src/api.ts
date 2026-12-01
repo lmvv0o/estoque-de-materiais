@@ -11,6 +11,7 @@ export interface Material {
   nome: string
   unidade: string
   saldo: number
+  movimentacoes: number // quantas movimentações o material tem
 }
 
 export interface Movimentacao {
@@ -43,6 +44,11 @@ export const api = {
 
   criarMaterial: (dados: { nome: string; unidade: string }) =>
     chamar<Material>("/api/materiais", { method: "POST", body: JSON.stringify(dados) }),
+
+  excluirMaterial: (id: number) =>
+    chamar<{ id: number; movimentacoesApagadas: number }>(`/api/materiais/${id}`, {
+      method: "DELETE",
+    }),
 
   listarMovimentacoes: (materialId?: number) =>
     chamar<Movimentacao[]>(

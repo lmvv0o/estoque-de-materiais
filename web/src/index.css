@@ -5,12 +5,16 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/nunito";
 
 @theme inline {
-  /* [ESTILO] FONTE do site (Archivo). */
-  --font-sans: "Archivo Variable", system-ui, sans-serif;
-  --font-heading: var(--font-sans);
+  /* [ESTILO] FONTE DO TEXTO: Helvetica do sistema (Mac/iPhone). Não dá para embutir
+     (é paga), então no Linux entra o Nimbus Sans (clone dela) e no Windows o Arial.
+     Nimbus vem PRIMEIRO de propósito: no Linux o Chrome troca "Helvetica" por Arial. */
+  --font-sans: "Nimbus Sans", Helvetica, "Helvetica Neue", Arial, sans-serif;
+  /* [ESTILO] FONTE DOS TÍTULOS E NÚMEROS DE SALDO (classe "font-heading").
+     Para usar Helvetica em tudo, troque por: var(--font-sans) */
+  --font-heading: "Nunito Variable", system-ui, sans-serif;
 
   --color-entrada: var(--entrada);
   --color-saida: var(--saida);
@@ -56,14 +60,14 @@
   --muted-foreground: #4f6166;
   --accent: #dfe6f5;
   --accent-foreground: #1b2a2f;
-  --destructive: #b4432e;
+  --destructive: #c62828; /* [ESTILO] vermelho das mensagens de erro (igual ao de saída) */
   --border: #c9d3cd;
   --input: #b9c5be;
   --ring: #2448a8;
   --radius: 0.375rem; /* [ESTILO] arredondamento dos cantos */
 
-  --entrada: #2f7d5b; /* [ESTILO] verde de ENTRADA (botão, +10 no histórico) */
-  --saida: #b4432e; /* [ESTILO] vermelho de SAÍDA e de "Sem estoque" */
+  --entrada: #15803d; /* [ESTILO] verde de ENTRADA (botão, +10 no histórico) */
+  --saida: #c62828; /* [ESTILO] vermelho de SAÍDA e de "Sem estoque" */
 }
 
 @layer base {

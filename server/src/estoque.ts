@@ -20,6 +20,7 @@ export interface Material {
 
 export interface MaterialComSaldo extends Material {
   saldo: number;
+  movimentacoes: number; // quantas movimentações o material tem (usado no aviso de excluir)
 }
 
 export interface Movimentacao {
@@ -110,13 +111,30 @@ export function criarMaterial(db: Database, input: { nome: unknown; unidade: unk
 export function listarMateriais(db: Database): MaterialComSaldo[] {
   return db
     .query(
-      `SELECT m.id, m.nome, m.unidade, ${SALDO_SQL} AS saldo
+      `SELECT m.id, m.nome, m.unidade, ${SALDO_SQL} AS saldo, COUNT(mv.id) AS movimentacoes
          FROM materiais m
          LEFT JOIN movimentacoes mv ON mv.material_id = m.id
         GROUP BY m.id
         ORDER BY m.nome COLLATE NOCASE`,
     )
     .all() as MaterialComSaldo[];
+}
+
+// [REGRA] EXCLUIR MATERIAL: apaga o material E todas as movimentações dele.
+//   As duas exclusões ficam na mesma transação: ou apaga tudo, ou nada.
+//   Para BLOQUEAR a exclusão de material com histórico, troque o primeiro DELETE por:
+//   if (contagem > 0) throw new ErroEstoque("Material tem movimentações", 409);
+export function excluirMaterial(
+  db: Database,
+  id: number,
+): { id: number; movimentacoesApagadas: number } {
+  const excluir = db.transaction(() => {
+    if (!buscarMaterial(db, id)) throw new ErroEstoque("Material não encontrado", 404);
+    const { changes } = db.run("DELETE FROM movimentacoes WHERE material_id = ?", [id]);
+    db.run("DELETE FROM materiais WHERE id = ?", [id]);
+    return { id, movimentacoesApagadas: changes };
+  });
+  return excluir.immediate();
 }
 
 // Saldo de UM material (usa a mesma fórmula SALDO_SQL lá de cima).

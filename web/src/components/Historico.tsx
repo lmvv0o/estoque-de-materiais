@@ -37,7 +37,7 @@ export function Historico({ materiais, movimentacoes, filtroId, onFiltrar }: Pro
   return (
     <section aria-labelledby="historico-titulo" className="flex flex-col gap-3">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h2 id="historico-titulo" className="text-2xl font-bold font-stretch-condensed">
+        <h2 id="historico-titulo" className="text-2xl font-bold font-heading">
           Histórico
         </h2>
         {/* [TELA] FILTRO POR MATERIAL: "todos" = sem filtro; senão, o id do material.
@@ -91,7 +91,7 @@ export function Historico({ materiais, movimentacoes, filtroId, onFiltrar }: Pro
                       <span
                         aria-hidden
                         className={cn(
-                          "text-lg font-semibold font-stretch-condensed",
+                          "text-lg font-semibold font-heading",
                           entrada ? "text-entrada" : "text-saida",
                         )}
                       >
@@ -99,7 +99,7 @@ export function Historico({ materiais, movimentacoes, filtroId, onFiltrar }: Pro
                       </span>
                       <span
                         className={cn(
-                          "text-lg font-semibold font-stretch-condensed",
+                          "text-lg font-semibold font-heading",
                           entrada ? "text-entrada" : "text-saida",
                         )}
                       >

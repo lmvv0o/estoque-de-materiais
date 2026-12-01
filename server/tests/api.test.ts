@@ -47,6 +47,23 @@ test("cenário do enunciado via HTTP: 10 − 3 = 7, saída de 8 recusada", async
   expect(historico).toHaveLength(2);
 });
 
+test("DELETE /api/materiais/:id apaga o material e responde 404 na 2ª vez", async () => {
+  const criado = await post("/api/materiais", { nome: "Fita", unidade: "rolo" });
+  const { id } = (await criado.json()) as { id: number };
+
+  const apagado = await fetch(`${base}/api/materiais/${id}`, { method: "DELETE" });
+  expect(apagado.status).toBe(200);
+  expect(await apagado.json()).toEqual({ id, movimentacoesApagadas: 0 });
+  expect(await saldoDe(id)).toBeUndefined();
+
+  const deNovo = await fetch(`${base}/api/materiais/${id}`, { method: "DELETE" });
+  expect(deNovo.status).toBe(404);
+});
+
+test("DELETE com id que não é número retorna 400", async () => {
+  expect((await fetch(`${base}/api/materiais/abc`, { method: "DELETE" })).status).toBe(400);
+});
+
 test("JSON inválido retorna 400", async () => {
   const r = await fetch(base + "/api/movimentacoes", { method: "POST", body: "{nada" });
   expect(r.status).toBe(400);

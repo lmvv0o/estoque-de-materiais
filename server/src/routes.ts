@@ -8,6 +8,7 @@ import type { Database } from "bun:sqlite";
 import {
   ErroEstoque,
   criarMaterial,
+  excluirMaterial,
   listarMateriais,
   listarMovimentacoes,
   registrarMovimentacao,
@@ -48,8 +49,8 @@ async function lerJson(req: Request): Promise<Record<string, unknown>> {
  * Envolve um handler convertendo ErroEstoque em resposta JSON com o status certo.
  * É por isso que um "throw new ErroEstoque(...)" em estoque.ts vira { erro: "..." } aqui.
  */
-function tratar(handler: (req: Request) => Response | Promise<Response>) {
-  return async (req: Request): Promise<Response> => {
+function tratar<R extends Request>(handler: (req: R) => Response | Promise<Response>) {
+  return async (req: R): Promise<Response> => {
     try {
       return await handler(req);
     } catch (e) {
@@ -71,7 +72,16 @@ export function criarRotas(db: Database) {
       POST: tratar(async (req) => {
         const corpo = await lerJson(req);
         const material = criarMaterial(db, { nome: corpo.nome, unidade: corpo.unidade });
-        return Response.json({ ...material, saldo: 0 }, { status: 201 });
+        return Response.json({ ...material, saldo: 0, movimentacoes: 0 }, { status: 201 });
+      }),
+    },
+
+    "/api/materiais/:id": {
+      // [API] DELETE /api/materiais/5 → apaga o material 5 e as movimentações dele
+      DELETE: tratar((req: Bun.BunRequest<"/api/materiais/:id">) => {
+        const id = Number(req.params.id);
+        if (!Number.isInteger(id)) throw new ErroEstoque("id inválido", 400);
+        return Response.json(excluirMaterial(db, id));
       }),
     },
 
